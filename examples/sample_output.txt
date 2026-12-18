@@ -1,0 +1,40 @@
+Statements parsed: 9
+Tables found: 6   Relationships found: 7
+
+TABLES
+============================================================
+customers  (defined)
+    - customer_id  INTEGER  [PK]
+    - name  VARCHAR(100)
+    - email  VARCHAR(255)
+order_items  (defined)
+    - order_id  INTEGER  [PK]
+    - product_id  INTEGER  [PK]
+    - quantity  INTEGER
+orders  (defined)
+    - order_id  INTEGER  [PK]
+    - customer_id  INTEGER
+    - created_at  TIMESTAMP
+products  (defined)
+    - product_id  INTEGER  [PK]
+    - title  VARCHAR(200)
+    - price  DECIMAL(10, 2)
+reviews  (used in queries)
+    - product_id
+    - customer_id
+    - stars
+shipments  (used in queries)
+    - tracking_no
+    - carrier
+    - order_id
+    - shipped_at
+
+RELATIONSHIPS
+============================================================
+orders.customer_id -> customers.customer_id   [FOREIGN KEY]  (sample_app.py:18)
+order_items.order_id -> orders.order_id   [FOREIGN KEY]  (sample_app.py:24)
+order_items.product_id -> products.product_id   [FOREIGN KEY]  (sample_app.py:33)
+orders.customer_id <-> customers.customer_id   [JOIN]  (sample_app.py:40)
+order_items.order_id <-> orders.order_id   [JOIN]  (sample_app.py:40)
+products.product_id <-> order_items.product_id   [JOIN LEFT]  (sample_app.py:40)
+shipments.order_id <-> orders.order_id   [WHERE (implicit join)]  (sample_app.py:52)

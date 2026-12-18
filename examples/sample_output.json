@@ -1,0 +1,258 @@
+{
+  "statements_parsed": 9,
+  "tables": [
+    {
+      "name": "customers",
+      "defined": true,
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(100)",
+          "primary_key": false
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "primary_key": false
+        }
+      ],
+      "sources": [
+        "sample_app.py:18",
+        "sample_app.py:40",
+        "sample_app.py:6"
+      ]
+    },
+    {
+      "name": "order_items",
+      "defined": true,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "product_id",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "primary_key": false
+        }
+      ],
+      "sources": [
+        "sample_app.py:24",
+        "sample_app.py:33",
+        "sample_app.py:40"
+      ]
+    },
+    {
+      "name": "orders",
+      "defined": true,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "primary_key": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "primary_key": false
+        }
+      ],
+      "sources": [
+        "sample_app.py:18",
+        "sample_app.py:24",
+        "sample_app.py:40",
+        "sample_app.py:52"
+      ]
+    },
+    {
+      "name": "products",
+      "defined": true,
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "INTEGER",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(200)",
+          "primary_key": false
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL(10, 2)",
+          "primary_key": false
+        }
+      ],
+      "sources": [
+        "sample_app.py:12",
+        "sample_app.py:33",
+        "sample_app.py:40",
+        "sample_app.py:66"
+      ]
+    },
+    {
+      "name": "reviews",
+      "defined": false,
+      "columns": [
+        {
+          "name": "product_id",
+          "type": null,
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "type": null,
+          "primary_key": false
+        },
+        {
+          "name": "stars",
+          "type": null,
+          "primary_key": false
+        }
+      ],
+      "sources": [
+        "sample_app.py:60",
+        "sample_app.py:66"
+      ]
+    },
+    {
+      "name": "shipments",
+      "defined": false,
+      "columns": [
+        {
+          "name": "tracking_no",
+          "type": null,
+          "primary_key": false
+        },
+        {
+          "name": "carrier",
+          "type": null,
+          "primary_key": false
+        },
+        {
+          "name": "order_id",
+          "type": null,
+          "primary_key": false
+        },
+        {
+          "name": "shipped_at",
+          "type": null,
+          "primary_key": false
+        }
+      ],
+      "sources": [
+        "sample_app.py:52"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from_table": "orders",
+      "from_columns": [
+        "customer_id"
+      ],
+      "to_table": "customers",
+      "to_columns": [
+        "customer_id"
+      ],
+      "kind": "foreign_key",
+      "join_type": "",
+      "source": "sample_app.py:18"
+    },
+    {
+      "from_table": "order_items",
+      "from_columns": [
+        "order_id"
+      ],
+      "to_table": "orders",
+      "to_columns": [
+        "order_id"
+      ],
+      "kind": "foreign_key",
+      "join_type": "",
+      "source": "sample_app.py:24"
+    },
+    {
+      "from_table": "order_items",
+      "from_columns": [
+        "product_id"
+      ],
+      "to_table": "products",
+      "to_columns": [
+        "product_id"
+      ],
+      "kind": "foreign_key",
+      "join_type": "",
+      "source": "sample_app.py:33"
+    },
+    {
+      "from_table": "orders",
+      "from_columns": [
+        "customer_id"
+      ],
+      "to_table": "customers",
+      "to_columns": [
+        "customer_id"
+      ],
+      "kind": "join",
+      "join_type": "INNER",
+      "source": "sample_app.py:40"
+    },
+    {
+      "from_table": "order_items",
+      "from_columns": [
+        "order_id"
+      ],
+      "to_table": "orders",
+      "to_columns": [
+        "order_id"
+      ],
+      "kind": "join",
+      "join_type": "INNER",
+      "source": "sample_app.py:40"
+    },
+    {
+      "from_table": "products",
+      "from_columns": [
+        "product_id"
+      ],
+      "to_table": "order_items",
+      "to_columns": [
+        "product_id"
+      ],
+      "kind": "join",
+      "join_type": "LEFT",
+      "source": "sample_app.py:40"
+    },
+    {
+      "from_table": "shipments",
+      "from_columns": [
+        "order_id"
+      ],
+      "to_table": "orders",
+      "to_columns": [
+        "order_id"
+      ],
+      "kind": "where",
+      "join_type": "",
+      "source": "sample_app.py:52"
+    }
+  ]
+}
